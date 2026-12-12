@@ -5,6 +5,10 @@ from sqlalchemy import func, DateTime
 from sqlalchemy.ext.asyncio import AsyncAttrs, async_sessionmaker, create_async_engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
+from dotenv import load_dotenv, find_dotenv
+
+load_dotenv(find_dotenv(), override=True)
+
 engine = create_async_engine(os.getenv('SQLALHEMY_URL'))
 local_session = async_sessionmaker(bind=engine, expire_on_commit=False)
 

@@ -4,6 +4,10 @@ from apscheduler.executors.pool import ThreadPoolExecutor
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from apscheduler.jobstores.sqlalchemy import SQLAlchemyJobStore
 
+from dotenv import load_dotenv, find_dotenv
+
+load_dotenv(find_dotenv(), override=True)
+
 jobstores = {
     'default' : SQLAlchemyJobStore(os.getenv('SQLALHEMY_URL'))
 }
